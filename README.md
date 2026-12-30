@@ -35,7 +35,7 @@ npm create vite@latest .
 Select framework
 ```
 o  Package name:
-|  lab3
+|  <project-directory>
 |
 o  Select a framework: 
 |  React
