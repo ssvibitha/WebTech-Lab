@@ -26,6 +26,11 @@ npm install
 npm run dev
 ```
 
+### Lab 4
+```
+npm install
+npm start
+```
 ### Installing Vite app
 
 ```
