@@ -50,6 +50,21 @@ npm install mongoose cors
 node server.js
 ```
 
+### Lab 10
+
+```
+cd Lab10\frontend
+npm install react-router-dom
+npm run dev
+```
+In new terminal window
+```
+cd Lab10\backend
+npm install mongoose cors
+node server.js
+```
+
+## For reference
 ### Installing Vite app
 
 ```
