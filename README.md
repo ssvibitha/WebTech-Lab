@@ -1,0 +1,17 @@
+# Web Technologies Lab
+
+This repository contains Web Technologies laboratory experiments implemented using HTML, CSS, Javascript
+
+## Experiments
+
+### [**Lab 1** - Design and implement a personal student portfolio](./Lab1)
+### [**Lab 2** - Design and implement a client-side multi-step form validation system for an Online Job Application Portal](./Lab2)
+### [**Lab 3** - Online Shopping Product Catalog](./Lab3)
+### [**Lab 4** - React.js-based menu navigation system](./Lab4)
+### [**Lab 5** - Implement a react counter app](./Lab5)
+### [**Lab 6** - Implement a Loan EMI Calculator.](./Lab6)
+### [**Lab 7** - To create a Node JS server that has 2 page](./Lab7)
+### [**Lab 8** - Develop a Student Information Web Server using Node.js that demonstrates the use of the built-in File System (fs), HTTP (http), and URL (url)modules](./Lab8)
+### [**Lab 9** - To learn and implement the MERN stack based on the provided documentation and convert one of the previous React and Node.js projects into a MERN application](./Lab9)
+### [**Lab 10** - Blog management system built with Full-Stack REST API using React, Express.js and MongoDB](./Lab10)
+
