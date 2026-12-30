@@ -25,7 +25,10 @@ This repository contains Web Technologies laboratory experiments implemented usi
 npm install
 npm run dev
 ```
-
+### Lab 7
+```
+node server.js
+```
 ### Installing Vite app
 
 ```
