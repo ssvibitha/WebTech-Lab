@@ -22,13 +22,34 @@ This repository contains Web Technologies laboratory experiments implemented usi
 
 ### Lab 3 - 6
 ```
+cd <project-directory>
 npm install
 npm run dev
 ```
+For lab3, install lucide-react as well
+```
+cd <project-directory>
+npm install lucide-react
+```
 ### Lab 7 - 8
 ```
+cd <project-directory>
 node server.js
 ```
+### Lab 9
+
+```
+cd Lab9\frontend
+npm install
+npm run dev
+```
+In new terminal window
+```
+cd Lab9\backend
+npm install mongoose cors
+node server.js
+```
+
 ### Installing Vite app
 
 ```
