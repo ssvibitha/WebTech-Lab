@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Job Application</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <form id="jobForm">
+
+            <h2>Job Application Form</h2>
+
+            <label>Position</label>
+
+            <select id="position">
+
+                <option value="">Select Position</option>
+
+                <option>Software Engineer</option>
+
+                <option>Data Analyst</option>
+
+                <option>AI Engineer</option>
+
+                <option>UI/UX Designer</option>
+
+            </select>
+
+            <div class="error" id="positionError"></div>
+
+            <label>Job Level</label>
+
+            <select id="level">
+
+                <option value="">Select Job Level</option>
+
+                <option>Intern</option>
+
+                <option>Junior</option>
+
+                <option>Mid-Level</option>
+
+                <option>Senior</option>
+
+            </select>
+
+            <div class="error" id="levelError"></div>
+
+            <label>Experience (Years)</label>
+
+            <input type="number" id="experience" min="0" max="30" placeholder="Enter experience in years (0-30)">
+
+            <div class="error" id="experienceError"></div>
+
+            <label>Skills</label>
+
+            <input type="text" id="skills" placeholder="Python, SQL, Machine Learning">
+
+            <div class="error" id="skillsError"></div>
+
+            <label>Describe Your Projects</label>
+
+            <textarea id="projects" rows="3"
+                placeholder="Describe your projects in atleast 50 characters..."></textarea>
+
+            <div class="error" id="projectError"></div>
+
+            <label for="resume">Resume Upload</label>
+
+            <input type="file" id="resume" accept=".pdf,.docx">
+
+            <small class="hint">Accepted formats: PDF or DOCX</small>
+
+            <div class="error" id="resumeError"></div>
+
+            <button type="submit">Submit Application</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const jobForm = document.getElementById("jobForm");
+
+            function setError(id, message) {
+
+                const errorEl = document.getElementById(id);
+
+                if (errorEl) errorEl.innerHTML = message;
+
+            }
+
+            function validatePosition() {
+
+                const position = document.getElementById("position").value;
+
+                if (position === "") {
+
+                    setError("positionError", "Select a position");
+
+                    return false;
+
+                }
+
+                setError("positionError", "");
+
+                return true;
+
+            }
+
+            function validateLevel() {
+
+                const level = document.getElementById("level").value;
+
+                if (level === "") {
+
+                    setError("levelError", "Select job level");
+
+                    return false;
+
+                }
+
+                setError("levelError", "");
+
+                return true;
+
+            }
+
+            function validateExperience() {
+
+                const experience = document.getElementById("experience").value.trim();
+
+                if (experience === "" || Number(experience) < 0 || Number(experience) > 30) {
+
+                    setError("experienceError", "Experience must be between 0 and 30 years.");
+
+                    return false;
+
+                }
+
+                setError("experienceError", "");
+
+                return true;
+
+            }
+
+            function validateSkills() {
+
+                const skills = document.getElementById("skills").value.trim();
+
+                if (skills === "") {
+
+                    setError("skillsError", "Skills cannot be empty.");
+
+                    return false;
+
+                }
+
+                setError("skillsError", "");
+
+                return true;
+
+            }
+
+            function validateProjects() {
+
+                const projects = document.getElementById("projects").value.trim();
+
+                if (projects.length < 50) {
+
+                    setError("projectError", "Project description must contain at least 50 characters.");
+
+                    return false;
+
+                }
+
+                setError("projectError", "");
+
+                return true;
+
+            }
+
+            function validateResume() {
+
+                const resumeInput = document.getElementById("resume");
+
+                const resume = resumeInput.files[0];
+
+                if (!resume) {
+
+                    setError("resumeError", "Upload your resume.");
+
+                    return false;
+
+                }
+
+                const extension = resume.name.split('.').pop().toLowerCase();
+
+                if (extension !== "pdf" && extension !== "doc" && extension !== "docx") {
+
+                    setError("resumeError", "Resume must be PDF or DOCX.");
+
+                    return false;
+
+                }
+
+                setError("resumeError", "");
+
+                return true;
+
+            }
+
+            document.getElementById("position")?.addEventListener("change", validatePosition);
+
+            document.getElementById("level")?.addEventListener("change", validateLevel);
+
+            document.getElementById("experience")?.addEventListener("blur", validateExperience);
+
+            document.getElementById("skills")?.addEventListener("blur", validateSkills);
+
+            document.getElementById("projects")?.addEventListener("blur", validateProjects);
+
+            document.getElementById("resume")?.addEventListener("change", validateResume);
+
+            if (jobForm) {
+
+                jobForm.addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+                    const isPositionValid = validatePosition();
+
+                    const isLevelValid = validateLevel();
+
+                    const isExpValid = validateExperience();
+
+                    const isSkillsValid = validateSkills();
+
+                    const isProjectsValid = validateProjects();
+
+                    const isResumeValid = validateResume();
+
+
+
+                    const valid = isPositionValid && isLevelValid && isExpValid &&
+
+                        isSkillsValid && isProjectsValid && isResumeValid;
+
+                    if (valid) {
+
+                        alert("Application Submitted Successfully!");
+
+                        this.reset();
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

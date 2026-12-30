@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Job Application Portal</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Register</h2>
+
+        <p>Access Job Application Portal</p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+
+                <label for="firstName">First Name</label>
+
+                <input type="text" id="firstName" placeholder="First Name">
+
+                <div id="firstNameError" class="error"></div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="lastName">Last Name</label>
+
+                <input type="text" id="lastName" placeholder="Last Name">
+
+                <div id="lastNameError" class="error"></div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input type="email" id="email" placeholder="Email">
+
+                <div id="emailError" class="error"></div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="phone">Phone Number</label>
+
+                <input type="tel" id="phone" placeholder="Phone Number">
+
+                <div id="phoneError" class="error"></div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="password-box">
+
+                    <input type="password" id="password" placeholder="Enter password">
+
+                    <span class="toggle-eye" onclick="togglePassword('password', this)"><i
+                            class="fa-solid fa-eye"></i></span>
+
+                </div>
+
+                <div id="passwordError" class="error"></div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="password-box">
+
+                    <input type="password" id="confirmPassword" placeholder="Confirm password">
+
+                    <span class="toggle-eye" onclick="togglePassword('confirmPassword', this)"><i
+                            class="fa-solid fa-eye"></i></span>
+
+                </div>
+
+                <div id="confirmError" class="error"></div>
+
+            </div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function submitApplication(event) {
+
+            event.preventDefault();
+
+            let qualification = document.querySelectorAll("#jobForm input")[0].value.trim();
+
+            let experience = document.querySelectorAll("#jobForm input")[1].value.trim();
+
+            let skills = document.querySelectorAll("#jobForm input")[2].value.trim();
+
+            if (qualification == "" || experience == "" || skills == "") {
+
+                alert("Please fill all job application fields.");
+
+                return;
+
+            }
+
+            alert("Application Submitted Successfully!");
+
+            document.getElementById("jobForm").reset();
+
+        }
+
+        function togglePassword(id, eye) {
+
+            let input = document.getElementById(id);
+
+            let icon = eye.querySelector("i");
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                icon.classList.remove("fa-eye");
+
+                icon.classList.add("fa-eye-slash");
+
+            }
+
+            else {
+
+                input.type = "password";
+
+                icon.classList.remove("fa-eye-slash");
+
+                icon.classList.add("fa-eye");
+
+            }
+
+        }
+
+        document.getElementById("registerForm")
+
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const isFirstNameValid = validateFirstName();
+
+                const isLastNameValid = validateLastName();
+
+                const isEmailValid = validateEmail();
+
+                const isPhoneValid = validatePhone();
+
+                const isPasswordValid = validatePassword();
+
+                const isConfirmPasswordValid = validateConfirmPassword();
+
+                const valid =
+
+                    isFirstNameValid &&
+
+                    isLastNameValid &&
+
+                    isEmailValid &&
+
+                    isPhoneValid &&
+
+                    isPasswordValid &&
+
+                    isConfirmPasswordValid;
+
+                if (valid) {
+
+                    alert("Registration Successful!");
+
+                    window.location.href = "application.html";
+
+                }
+
+            });
+
+        function validateFirstName() {
+
+            const firstName = document.getElementById("firstName").value.trim();
+
+            const error = document.getElementById("firstNameError");
+
+            error.innerHTML = "";
+
+            const pattern = /^[A-Za-z\s'-]+$/;
+
+            if (firstName === "") {
+
+                error.innerHTML = "First name is required";
+
+                return false;
+
+            }
+
+            if (!pattern.test(firstName)) {
+
+                error.innerHTML = "Invalid first name";
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        function validateLastName() {
+
+            const lastName = document.getElementById("lastName").value.trim();
+
+            const error = document.getElementById("lastNameError");
+
+            error.innerHTML = "";
+
+            const pattern = /^[A-Za-z\s'-]+$/;
+
+            if (lastName === "") {
+
+                error.innerHTML = "Last name is required";
+
+                return false;
+
+            }
+
+            if (!pattern.test(lastName)) {
+
+                error.innerHTML = "Invalid last name";
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        function validateEmail() {
+
+            const email = document.getElementById("email").value.trim();
+
+            const error = document.getElementById("emailError");
+
+            error.innerHTML = "";
+
+            const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+
+            if (email === "") {
+
+                error.innerHTML = "Email is required";
+
+                return false;
+
+            }
+
+            if (!pattern.test(email)) {
+
+                error.innerHTML = "Enter a valid email";
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        function validatePhone() {
+
+            const phone = document.getElementById("phone").value.trim();
+
+            const error = document.getElementById("phoneError");
+
+            error.innerHTML = "";
+
+            const pattern = /^[6-9]\d{9}$/;
+
+            if (phone === "") {
+
+                error.innerHTML = "Phone number is required";
+
+                return false;
+
+            }
+
+            if (!pattern.test(phone)) {
+
+                error.innerHTML = "Enter a valid 10-digit mobile number";
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        function validatePassword() {
+
+            const password = document.getElementById("password").value;
+
+            const error = document.getElementById("passwordError");
+
+            error.innerHTML = "";
+
+            const pattern =
+
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+            if (password === "") {
+
+                error.innerHTML = "Password is required";
+
+                return false;
+
+            }
+
+            if (!pattern.test(password)) {
+
+                error.innerHTML =
+
+                    "Password must contain 8+ characters, uppercase, lowercase, number and special character.";
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        function validateConfirmPassword() {
+
+            const password = document.getElementById("password").value;
+
+            const confirm = document.getElementById("confirmPassword").value;
+
+            const error = document.getElementById("confirmError");
+
+            error.innerHTML = "";
+
+            if (confirm === "") {
+
+                error.innerHTML = "Please confirm your password";
+
+                return false;
+
+            }
+
+            if (password !== confirm) {
+
+                error.innerHTML = "Passwords do not match";
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        document.getElementById("firstName").addEventListener("blur", validateFirstName);
+
+        document.getElementById("lastName").addEventListener("blur", validateLastName);
+
+        document.getElementById("email").addEventListener("blur", validateEmail);
+
+        document.getElementById("phone").addEventListener("blur", validatePhone);
+
+        document.getElementById("password")
+
+            .addEventListener("blur", validatePassword);
+
+        document.getElementById("confirmPassword")
+
+            .addEventListener("blur", validateConfirmPassword);
+
+    </script>
+
+</body>
+
+</html>
