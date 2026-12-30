@@ -15,3 +15,36 @@ This repository contains Web Technologies laboratory experiments implemented usi
 ### [**Lab 9** - To learn and implement the MERN stack based on the provided documentation and convert one of the previous React and Node.js projects into a MERN application](./Lab9)
 ### [**Lab 10** - Blog management system built with Full-Stack REST API using React, Express.js and MongoDB](./Lab10)
 
+## How to run
+
+### Lab 1 - 2
+- Open .html file
+
+### Lab 3 - 
+```
+npm install
+npm run dev
+```
+
+### Installing Vite app
+
+```
+cd <project-directory>
+npm create vite@latest .
+```
+Select framework
+```
+o  Package name:
+|  lab3
+o  Select a variant: 
+|  JavaScript
+|
+o  Which linter to use?
+|  ESLint
+|
+o  Add Vite DevTools?
+|  No
+|
+o  Install with npm and start now?
+|  Yes
+```
