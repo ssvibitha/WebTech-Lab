@@ -36,6 +36,10 @@ Select framework
 ```
 o  Package name:
 |  lab3
+|
+o  Select a framework: 
+|  React
+|
 o  Select a variant: 
 |  JavaScript
 |
