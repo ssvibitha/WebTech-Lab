@@ -7,7 +7,7 @@ This repository contains Web Technologies laboratory experiments implemented usi
 ### [**Lab 1** - Design and implement a personal student portfolio](./Lab1)
 ### [**Lab 2** - Design and implement a client-side multi-step form validation system for an Online Job Application Portal](./Lab2)
 ### [**Lab 3** - Online Shopping Product Catalog](./Lab3)
-### [**Lab 4** - React.js-based menu navigation system](./Lab4)
+### [**Lab 4** - React.js-based menu navigation system for university website](./Lab4)
 ### [**Lab 5** - Implement a react counter app](./Lab5)
 ### [**Lab 6** - Implement a Loan EMI Calculator.](./Lab6)
 ### [**Lab 7** - To create a Node JS server that has 2 page](./Lab7)
