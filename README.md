@@ -20,12 +20,12 @@ This repository contains Web Technologies laboratory experiments implemented usi
 ### Lab 1 - 2
 - Open .html file
 
-### Lab 3 - 
+### Lab 3 - 6
 ```
 npm install
 npm run dev
 ```
-### Lab 7
+### Lab 7 - 8
 ```
 node server.js
 ```
